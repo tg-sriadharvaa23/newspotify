@@ -1,4 +1,4 @@
-/* ===== Data ===== */
+
 const DISHES = [
   {id:1,name:"Paneer Tikka Pizza",place:"Oven Beats",price:249,emoji:"🍕",cat:"Pizza",veg:true, c1:"#b8655a",c2:"#c4925c"},
   {id:2,name:"Chicken Biryani",place:"Dum Studio",price:229,emoji:"🍛",cat:"Biryani",veg:false,c1:"#c4925c",c2:"#9a5f78"},
@@ -13,7 +13,6 @@ const CATS = [["Pizza","🍕","#96514f"],["Biryani","🍛","#8f6a48"],["Burgers"
               ["Chinese","🍜","#855269"],["Healthy","🥗","#4f7560"],["Desserts","🍰","#7d526a"],["Drinks","🥤","#4a707a"]];
 const STEPS = ["Order confirmed","Being cooked","Picked up by rider","Arriving at your door"];
 
-/* ===== State ===== */
 const state = {screen:"home", cart:{2:1,8:2}, likes:new Set([2]), filter:"All", query:"", step:1, paused:false};
 
 const load = () => { try { return JSON.parse(localStorage.getItem("crave-user")) || null; } catch { return null; } };
@@ -56,7 +55,7 @@ function searchResults(){
     : `<div class="empty">No dishes match that yet.<br>Try "pizza" or "dosa".</div>`;
 }
 
-/* ===== The four screens ===== */
+
 const field = (label,name,type,value,extra="") =>
   `<label class="field">${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
 const SCREENS = {
@@ -129,7 +128,6 @@ const SCREENS = {
 };
 const LABELS = {home:"1. Home",search:"2. Search & categories",menu:"3. Mix",track:"4. Now delivering"};
 
-/* ===== Rendering ===== */
 function phone(name){
   const first = count() ? byId(Object.keys(state.cart)[0]) : null;
   const mini = first && !["track","login","profile"].includes(name) ? `<button class="mini" data-act="go" data-val="track" aria-label="Place order and track">
@@ -155,7 +153,6 @@ function render(){
   });
 }
 
-/* ===== Button logic: one listener, actions chosen by data-act ===== */
 const ACTIONS = {
   go:     v => { if(v!==state.screen) state.prev = state.screen; state.screen = v; state.saved = false;
                 document.body.dataset.view = "proto"; },
@@ -180,7 +177,7 @@ const ACTIONS = {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
-  if(!b || b.form) return;                       // form buttons are handled on submit
+  if(!b || b.form) return;                       
   if(b.closest(".seg")){
     Object.assign(document.body.dataset, b.dataset);
   } else if(ACTIONS[b.dataset.act]){
@@ -191,14 +188,14 @@ document.addEventListener("click", e => {
 
 document.addEventListener("input", e => {
   if(!e.target.matches(".searchbox input")) return;
-  state.query = e.target.value;                  // update results only, keeps typing focus
+  state.query = e.target.value;                  
   e.target.closest(".scroll").querySelector(".results").innerHTML = searchResults();
 });
 
 document.addEventListener("submit", e => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target));
-  delete data.password;                          // never stored
+  delete data.password;                         
   data.name = data.name.trim();
   if(e.target.dataset.form==="login"){ state.user = {address:"Hostel Block", diet:"All", ...data}; state.screen = "home"; }
   else { Object.assign(state.user ||= {}, data); state.filter = data.diet; state.saved = true; }
@@ -206,13 +203,13 @@ document.addEventListener("submit", e => {
 });
 if(state.user) state.filter = state.user.diet || "All";
 
-/* Live order progress */
+
 setInterval(() => {
   const visible = document.querySelector(".phone.track");
   if(visible && !state.paused && count() && state.step < STEPS.length-1){ state.step++; render(); }
 }, 5000);
 
-/* Optional URL settings, e.g. index.html?fid=lo&view=board */
+
 new URLSearchParams(location.search).forEach((v,k) => {
   if((k==="fid" && ["lo","mid","hi"].includes(v)) || (k==="view" && ["proto","board"].includes(v))) document.body.dataset[k] = v;
 });
