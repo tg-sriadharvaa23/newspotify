@@ -37,10 +37,7 @@ Home → Search & categories → Dish playlist → Now delivering
 - **Chips:** filters; the selected one is filled
 - **Feedback:** buttons shrink when pressed; "+" turns into a green quantity
 
-## Fidelity levels
-- **Low-fi:** layout only, with placeholder boxes and lines
-- **Mid-fi:** real content and hierarchy in greyscale
-- **High-fi:** colour, gradients, imagery and motion
+
 
 ## Limits of this prototype
 Sample data, emoji used as food art, no payment or address screens, and tracking is simulated.
@@ -49,4 +46,4 @@ Sample data, emoji used as food art, no payment or address screens, and tracking
 - Muted colour theme and an original Crave logo (a bowl with a play symbol)
 - Add to cart button that turns into a minus / quantity / plus control
 - Back button and navigation on the live screen
-- Demo login and editable profile, saved only in this browser (not real authentication)
+- Demo login and editable profile, saved only in this browser (not real authentication and database)
