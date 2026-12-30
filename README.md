@@ -1,2 +1,2 @@
-# newspotify
-The new food delivery application- Crave Subsidary of Spotify
+# New_spotify_crave
+Spotify remixed as food delivery
