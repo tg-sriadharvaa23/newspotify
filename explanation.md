@@ -33,10 +33,6 @@ There is also a login page and a profile page.
 - **Round:** small actions, such as back and heart
 - **Filter buttons:** the selected one is filled
 
-## 6. Three fidelity levels
-- **Low-fi:** the layout, with boxes and grey lines
-- **Mid-fi:** real text and pictures, without colour
-- **High-fi:** the final design with colour
 
 ## 7. What is not real yet
 - The login is only a demo
