@@ -11,7 +11,6 @@ const DISHES = [
 const CATS = [["Pizza","🍕","#96514f"],["Biryani","🍛","#8f6a48"],["Burgers","🍔","#625b85"],["South Indian","🥞","#4c6d88"],
               ["Chinese","🍜","#855269"],["Healthy","🥗","#4f7560"],["Desserts","🍰","#7d526a"],["Drinks","🥤","#4a707a"]];
 const STEPS = ["Order confirmed","Being cooked","Picked up by rider","Arriving at your door"];
-
 const state = {screen:"home", cart:{2:1,8:2}, likes:new Set([2]), filter:"All", query:"", step:1, paused:false};
 
 const load = () => { try { return JSON.parse(localStorage.getItem("crave-user")) || null; } catch { return null; } };
@@ -24,8 +23,7 @@ const byId  = id => DISHES.find(d => d.id === +id);
 const count = () => Object.values(state.cart).reduce((a,b) => a+b, 0);
 const total = () => Object.entries(state.cart).reduce((s,[id,q]) => s + byId(id).price*q, 0);
 
-/* ===== Reusable pieces ===== */
-const art = (d, cls="") => `<div class="art ${cls}" style="--c1:${d.c1};--c2:${d.c2}"><span>${d.emoji}</span></div>`;
+const art = (d, cls="") => `<div class="art ${cls}" s/* ===== Reusable pieces ===== */tyle="--c1:${d.c1};--c2:${d.c2}"><span>${d.emoji}</span></div>`;
 
 function dishRow(d){
   const q = state.cart[d.id] || 0, liked = state.likes.has(d.id);
