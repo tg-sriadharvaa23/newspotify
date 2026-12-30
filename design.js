@@ -1,4 +1,3 @@
-
 const DISHES = [
   {id:1,name:"Paneer Tikka Pizza",place:"Oven Beats",price:249,emoji:"🍕",cat:"Pizza",veg:true, c1:"#b8655a",c2:"#c4925c"},
   {id:2,name:"Chicken Biryani",place:"Dum Studio",price:229,emoji:"🍛",cat:"Biryani",veg:false,c1:"#c4925c",c2:"#9a5f78"},
